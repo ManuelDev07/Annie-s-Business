@@ -4,25 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Annie's Business - Beginning Inventory</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin-top: 50px;
-        }
-        a {
-            text-decoration: none;
-            color: black;
-        }
-        a:hover {
-            color: blue;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <h1>🏢 Inventario Inicial</h1>
     <p>Próximamente mostraremos los datos de Inventario Inicial aquí.</p>
     <br>
-    <a href="{{ url_for('home') }}">⬅ Volver al inicio</a>
+    <a href="{{ url_for('main.home') }}">⬅ Volver al inicio</a>
 </body>
 </html>

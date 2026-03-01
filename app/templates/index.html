@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annie's Business</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Annie's Business</h1>
+    <p>Distribuidora de licores y bebidas espirituosas.</p>
+    <hr>
+    <h3>Ver mis métricas:</h3>
+    <ul style="list-style-type: none; padding: 0;">
+        <li><a href="{{ url_for('main.purchases') }}">📦 Compras</a></li>
+        <li><a href="{{ url_for('main.beginning_inventory') }}">🏢 Inventario Inicial</a></li>
+        <li><a href="{{ url_for('main.purchase_prices') }}">💰 Precios de Compra</a></li>
+        <li><a href="{{ url_for('main.vendor_invoices') }}">🧾 Facturas de Proveedores</a></li>
+        <li><a href="{{ url_for('main.ending_inventory') }}">🏭 Inventario Final</a></li>
+        <li><a href="{{ url_for('main.sales') }}">📈 Ventas</a></li>
+    </ul>
+</body>
+</html>
