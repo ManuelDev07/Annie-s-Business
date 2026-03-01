@@ -25,12 +25,12 @@
     <hr>
     <h3>Ver mis métricas:</h3>
     <ul style="list-style-type: none; padding: 0;">
-        <li><a href="">📦 Purchases</a></li>
-        <li><a href="">🏢 Beginning Inventory</a></li>
-        <li><a href="">💰 Purchase Prices</a></li>
-        <li><a href="">🧾 Vendor Invoices</a></li>
-        <li><a href="">🏭 Ending Inventory</a></li>
-        <li><a href="">📈 Sales</a></li>
+        <li><a href="{{ url_for('purchases') }}">📦 Compras</a></li>
+        <li><a href="{{ url_for('beginning_inventory') }}">🏢 Inventario Inicial</a></li>
+        <li><a href="{{ url_for('purchase_prices') }}">💰 Precios de Compra</a></li>
+        <li><a href="{{ url_for('vendor_invoices') }}">🧾 Facturas de Proveedores</a></li>
+        <li><a href="{{ url_for('ending_inventory') }}">🏭 Inventario Final</a></li>
+        <li><a href="{{ url_for('sales') }}">📈 Ventas</a></li>
     </ul>
 </body>
 </html>
