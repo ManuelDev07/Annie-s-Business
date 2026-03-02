@@ -13,8 +13,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 datasets: [{
                     label: 'Rentabilidad ($)',
                     data: productsData.map(p => p.profitability),
-                    backgroundColor: 'rgba(75, 192, 192, 0.6)',
-                    borderColor: 'rgba(75, 192, 192, 1)',
+                    backgroundColor: 'rgba(0, 0, 255, 0.54)',
+                    borderColor: 'rgba(0, 0, 255, 1)',
                     borderWidth: 1
                 }]
             },
@@ -46,8 +46,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 datasets: [{
                     label: 'Rentabilidad ($)',
                     data: brandsData.map(b => b.profitability),
-                    backgroundColor: 'rgba(153, 102, 255, 0.6)',
-                    borderColor: 'rgba(153, 102, 255, 1)',
+                    backgroundColor: 'rgba(0, 255, 0, 0.35)',
+                    borderColor: 'rgba(0, 255, 0, 1)',
                     borderWidth: 1
                 }]
             },

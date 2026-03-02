@@ -23,7 +23,7 @@ def transform_data() -> None:
         with db.engine.connect() as connection:
             # Empty the table if admin run the script multiple times
             connection.execute(text("DELETE FROM product_profitability;"))
-            
+
             # Generate the massive SQL query
             sql_transformation = text("""
                 INSERT INTO product_profitability (
@@ -44,7 +44,7 @@ def transform_data() -> None:
                 JOIN purchase_price p ON s.description = p.description
                 GROUP BY s.description, s.brand;
             """)
-            
+
             # Execute the SQL query
             connection.execute(sql_transformation)
             connection.commit()

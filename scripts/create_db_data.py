@@ -41,37 +41,36 @@ def clean_columns(df: pd.DataFrame, table_name: str) -> pd.DataFrame:
 
 def generate_test_data() -> None:
     docs_dir = os.path.join(app.root_path, 'docs')
-    
+
     with app.app_context():
         connection = db.engine # Connection to the database
-        
+
         # Reading every file and inserting it into database
         for filename, tablename in CSV_TABLE_MAPPING.items():
             filepath = os.path.join(docs_dir, filename)
-            
+
             # Next file if dont exist
             if not os.path.exists(filepath):
                 print(f'*** Archivo no encontrado: {filepath} ***')
                 continue
-                
+
             print(f'*** Generando la data de prueba de {filename} hacia la tabla {tablename} ***')
-            
+
             # Use pandas in chunks to avoid RAM overflow
             chunk_size = 50000
             chunk_count = 0
-            
+
             # Reading every row and registering it into database
             try:
                 for chunk in pd.read_csv(filepath, chunksize=chunk_size, low_memory=False):
                     chunk_count += 1
-                    
+
                     # Clean and adjust column names
                     chunk = clean_columns(chunk, tablename)
-                    
+
                     # Insert chunk read it into database
                     chunk.to_sql(name=tablename, con=connection, if_exists='append', index=False)
-                    # print(f'*** Bloque {chunk_count} evaluado: {(chunk_count * chunk_size):,} filas registradas. ***')
-                    
+
                 print(f'*** Registro finalizado exitosamente para {filename}. Total bloques: {chunk_count} ***')
             except Exception as e:
                 print(f'*** ERROR: Falló el registro de {filename}: {e} ***')
