@@ -2,6 +2,11 @@ from app import db
 from sqlalchemy import Column, Integer, String, Float
 
 
+class User(db.Model):
+    id = Column(Integer, primary_key=True)
+    username = Column(String(50), unique=True, nullable=False)
+    password = Column(String(200), nullable=False)
+
 # Tables for every CSV file 
 class Purchase(db.Model):
     id = Column(Integer, primary_key=True)
