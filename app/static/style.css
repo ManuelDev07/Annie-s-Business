@@ -1,3 +1,4 @@
+/* General Styles */
 body {
     font-family: Arial, sans-serif;
     text-align: center;
@@ -12,3 +13,47 @@ a {
 a:hover {
     color: blue;
 }
+
+/* End General Styles */
+
+/* Styles (only for sales.html) */
+.chart-container {
+    width: 60%;
+    min-width: 600px;
+    height: 400px;
+    margin: 0 auto 40px auto;
+    display: flex;
+    justify-content: center;
+}
+
+.data-table {
+    margin: 0 auto 50px auto;
+    border-collapse: collapse;
+    width: 80%;
+    max-width: 900px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+}
+
+.data-table th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+    color: #333;
+}
+
+.data-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+h2 {
+    color: #444;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+/* End Styles */

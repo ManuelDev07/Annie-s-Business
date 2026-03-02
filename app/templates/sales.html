@@ -5,11 +5,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Annie's Business - Sales</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <h1>📈 Ventas</h1>
-    <p>Próximamente mostraremos los datos de Sales aquí.</p>
-    <br>
     <a href="{{ url_for('main.home') }}">⬅ Volver al inicio</a>
+    <!-- Products Chart -->
+    <h2>Top 10 Productos con Mayor Rentabilidad</h2>
+    <div class="chart-container">
+        <canvas id="productsChart"></canvas>
+    </div>
+
+    <!-- Brands Chart -->
+    <h2>Top 10 Marcas con Mayor Rentabilidad</h2>
+    <div class="chart-container">
+        <canvas id="brandsChart"></canvas>
+    </div>
+    
+    <!-- Table -->
+    <h2>Productos con Pérdidas</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Marca</th>
+                <th>Producto</th>
+                <th>Rentabilidad ($)</th>
+                <th>Margen (%)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in loss_products %}
+            <tr>
+                <td>{{ product.brand }}</td>
+                <td>{{ product.product }}</td>
+                <td>{{ product.profitability }}</td>
+                <td>{{ product.margin }}%</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No se encontraron productos con pérdida de dinero.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- JavaScript -->
+    <script>
+        window.salesData = {
+            topProducts: {{ top_products | tojson | safe }},
+            topBrands: {{ top_brands | tojson | safe }}
+        };
+    </script>
+    
+    <!-- Charts Logic -->
+    <script src="{{ url_for('static', filename='sales.js') }}"></script>
 </body>
 </html>

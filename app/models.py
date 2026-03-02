@@ -2,6 +2,7 @@ from app import db
 from sqlalchemy import Column, Integer, String, Float
 
 
+# Tables for every CSV file 
 class Purchase(db.Model):
     id = Column(Integer, primary_key=True)
     inventory_id = Column(String(255))
@@ -86,3 +87,17 @@ class EndingInventory(db.Model):
     on_hand = Column(Integer)
     price = Column(Float)
     end_date = Column(String(50))
+
+# Table for Analytics (for reports)
+class ProductProfitability(db.Model):
+    """
+        Pre-calculated table (Data Mart) that stores profitability and margins 
+        grouped by product and brand. When consulted, the data will load instantly.
+    """
+    id = Column(Integer, primary_key=True)
+    product_name = Column(String(255), index=True)
+    brand_name = Column(String(255), index=True)
+    total_revenue = Column(Float)
+    total_cost = Column(Float)
+    profitability = Column(Float, index=True)
+    margin = Column(Float)
