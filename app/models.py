@@ -35,7 +35,7 @@ class Sale(db.Model):
     volume = Column(String(50))
     classification = Column(Integer)
     excise_tax = Column(Float)
-    vendor_no = Column(Integer)
+    vendor_number = Column(Integer)
     vendor_name = Column(String(255))
 
 class InvoicePurchase(db.Model):
